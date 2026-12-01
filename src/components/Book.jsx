@@ -39,7 +39,7 @@ function Spread({item,onComplete,onTurnNext,isMobile,activeSide}){
    const spreadClass=isIntro?'ch3-intro-spread':'ch3-ending-spread';
    const mobileClass=isIntro?'ch3-intro-show-right':'ch3-ending-show-right';
    return <div className={`spread ${spreadClass} ${isMobile&&activeSide==='right'?mobileClass:''}`} data-spread-id={item.id}>
-     <Content onTurnNext={onTurnNext}/>
+     <Content onTurnNext={onTurnNext} onNextPage={onTurnNext}/>
      <div className="center-gutter" aria-hidden="true"/>
    </div>;
  }
