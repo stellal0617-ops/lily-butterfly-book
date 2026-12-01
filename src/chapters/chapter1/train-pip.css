@@ -47,8 +47,7 @@
 .tp-work .tp-board{background:rgba(255,247,220,.95)}
 .tp-learning,.tp-speech,.tp-title,.tp-feedback,.tp-work h3{backdrop-filter:blur(2px)}
 
-/* Exact newly uploaded garden illustration, served from Vite public assets. */
-.tp-game{background-image:url('/game-assets/download.png')}
+/* Keep the existing garden illustration; the alternate download.png is not in the repository. */
 
 /* Center the game instruction text inside its message panel. */
 .tp-feedback{display:flex;align-items:center;justify-content:center;text-align:center}
