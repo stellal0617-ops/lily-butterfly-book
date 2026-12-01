@@ -31,9 +31,7 @@ export default function App(){
  const onComplete=id=>setCompletedGames(prev=>prev.includes(id)?prev:[...prev,id]);
  return <div className="site">
    <main className="reader-stage">
-     <header className="reader-heading"><span className="library-crest">✳</span><span>THE LITTLE GARDEN LIBRARY</span><span className="reader-subhead">A story about curiosity, butterflies & AI</span></header>
      <Book spreads={spreads} completedGames={completedGames} onComplete={onComplete}/>
-     <p className="reader-footnote">An interactive storybook demo for Grades 2–3 · The AI learning games are rule-based demonstrations.</p>
    </main>
  </div>;
 }
