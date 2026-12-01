@@ -4,7 +4,7 @@
 .hinged-cover{position:absolute;top:11px;bottom:14px;left:50%;right:13px;z-index:20;padding:0;border:0;background:none;transform-style:preserve-3d;transform-origin:left center;transition:transform 1.2s cubic-bezier(.45,.02,.2,1);border-radius:4px 10px 10px 4px}
 .hinged-front,.hinged-back{position:absolute;inset:0;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:inherit;overflow:hidden}
 .hinged-front{background:#d4e9d7;box-shadow:4px 3px 0 #ad896a,8px 6px 0 #eadbc5,0 12px 22px #283b3033}
-.hinged-front img{width:100%;height:100%;object-fit:cover;background:#c9e9ee;display:block}
+.hinged-front img{width:100%;height:100%;object-fit:fill;background:#c9e9ee;display:block}
 .hinged-front:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#233e3938,transparent 5%,transparent 96%,#fff3);pointer-events:none}
 .hinged-back{transform:rotateY(180deg);background:linear-gradient(90deg,#f4eddb,#fff9eb 90%,#b7a48b);box-shadow:inset 0 0 18px #654b3022}
 .cover-closed .hinged-assembly,.cover-closing .hinged-assembly{transform:translateX(-25%)}
@@ -19,7 +19,7 @@
 .cover-open .hinged-back{opacity:0}
 .cover-closing .hinged-back{opacity:1;transition:none}
 @media(min-width:681px){.cover-closed .hinged-stage,.cover-closing .hinged-stage{margin-inline:auto}.cover-closed .hinged-assembly,.cover-closing .hinged-assembly{transform:translateX(-25%) scale(.83)}}
-@media(max-width:680px){.hinged-cover{left:8px;right:8px;top:8px;bottom:8px}.cover-closed .hinged-assembly,.cover-closing .hinged-assembly{transform:none}.cover-closed .book-object,.cover-closing .book-object{clip-path:none}.cover-opening .hinged-cover,.cover-open .hinged-cover{transform:rotateY(-105deg)}.cover-closed .hinged-front img{object-fit:cover}}
+@media(max-width:680px){.hinged-cover{left:8px;right:8px;top:8px;bottom:8px}.cover-closed .hinged-assembly,.cover-closing .hinged-assembly{transform:none}.cover-closed .book-object,.cover-closing .book-object{clip-path:none}.cover-opening .hinged-cover,.cover-open .hinged-cover{transform:rotateY(-105deg)}.cover-closed .hinged-front img{object-fit:fill}}
 @media(prefers-reduced-motion:reduce){.hinged-assembly,.hinged-cover,.hinged-back{transition:none!important}}
 
 /* Keep the left half of Spread 1 masked until the front cover has fully opened. */
