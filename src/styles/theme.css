@@ -100,3 +100,7 @@
 .storybook-reader :is(.narrate-control, .choice-tile, .spread-game-overlay .choice-tile):is(:hover, :focus-visible, :disabled, .found) {
   color: var(--storybook-text-red);
 }
+
+
+/* Quick spread navigation */
+.spread-jump{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px auto 0;font:13px Arial;color:#53765e}.spread-jump label{font-weight:600}.spread-jump input{width:76px;min-height:38px;padding:6px 9px;border:1px solid #bdc9b2;border-radius:10px;background:#fff9ea;color:#37584a;font:inherit}.spread-jump button{min-height:38px;padding:7px 18px;border:1px solid #bdc9b2;border-radius:24px;background:#fff9ea;color:#53765e}.spread-jump button:hover{background:#e1edd8}.spread-jump input:focus-visible{outline:3px solid #aa7755;outline-offset:2px}.spread-jump-range{font-size:11px;color:#66816c}
