@@ -110,7 +110,6 @@ export default function Book({spreads,onComplete}){
  const pointerUp=e=>{const p=pointer.current;pointer.current=null;if(!p||isInteractive(e.target))return;const dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.4&&Date.now()-p.time<1100)go(dx<0?1:-1)};
  const active=spreads[index]; const maxPosition=isMobile?spreads.length*2:spreads.length;const position=isMobile?index*2+(side==='right'?1:0):index;
  return <section className="storybook-reader" aria-label="Lily and Pip interactive storybook">
-  <div className="reader-toolbar"><span className="reader-mini-label">✿ &nbsp; A LITTLE BOOK OF BIG IDEAS</span><button className="narrate-control" aria-label={speaking?'Stop reading aloud':'Read this spread aloud'} onClick={narration} title={speaking?'Stop reading':'Read aloud'}>{speaking?'■ Stop reading':'◖)) Read aloud'}</button></div>
   <div className="book-object"><div className="book-viewport" onPointerDown={pointerDown} onPointerUp={pointerUp}>
    {spreads.map((item,i)=><div key={item.id} className={`spread-holder ${i===index?'visible-spread':''}`} data-position={i} aria-hidden={i!==index} style={{display:i===index?'block':'none'}}>
       <Spread item={item} onComplete={onComplete} onTurnNext={()=>go(1,true)} isMobile={isMobile} activeSide={side} isActive={i===index}/>
@@ -125,6 +124,5 @@ export default function Book({spreads,onComplete}){
    <input id="spread-jump-number" ref={jumpInput} type="number" min={1} max={spreads.length} step={1} required value={jumpValue} placeholder={String(index+1)} onChange={e=>setJumpValue(e.target.value)} aria-keyshortcuts="G" />
    <button type="submit">Go</button><span className="spread-jump-range">1–{spreads.length} · Press G</span>
   </form>
-  <p className="navigation-hint">Turn the page by tapping a corner or swiping. Use ← → keys on a keyboard. Games stay where you left them during this reading.</p>
  </section>;
 }
