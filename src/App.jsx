@@ -6,7 +6,6 @@ import {chapter2Pages,chapter2ClosingPage} from './chapters/chapter2/pages.jsx';
 import {chapter3Pages} from './chapters/chapter3/pages.jsx';
 
 const cover={id:'cover',theme:'cover',kind:'cover',chapterLabel:'THE LITTLE GARDEN LIBRARY',title:'Lily and the Mystery of the Missing Butterflies',subtitle:'An interactive adventure about curiosity, gardens & AI',illustration:'🦋'};
-const ending={id:'celebration',theme:'ending',kind:'ending',chapterLabel:'THE END · OUR GARDEN ADVENTURE',title:'You Did It!',subtitle:'Lily and Pip solved the garden mystery together.',illustration:'🦋'};
 const chapters=[
  {id:'chapter1',number:'01',name:'The Butterfly Detective',short:'Learning from examples',pages:chapter1Pages,bridge:'Lily and Pip wrote down what they noticed. One picture was never enough to tell the whole story. They would need more clues from the real garden.',next:'Then Lily noticed something else: fewer flowers were blooming this year.',emoji:'🦋'},
  {id:'chapter2',number:'02',name:'Teaching Pip to Learn',short:'Learning from feedback',pages:chapter2Pages,bridge:'Pip tried again, using Lily’s feedback to choose ways to help the flowers. Slowly, the garden began to change. But Pip kept recommending the same plant.',next:'“What about all the other flowers?” Lily wondered.',emoji:'🌱'},
@@ -20,9 +19,8 @@ function makeSpreads(){
   if(ch.id==='chapter2') { result.push({id:'ch2-step2-game',kind:'game',theme:'mint chapter-two',chapterId:ch.id,chapterLabel:ch.pages[0].chapterLabel,chapterNumber:ch.number,chapterName:ch.name,title:'Butterfly Detective',subtitle:'Find the Missing Clues!',Content:Step2Game});
    result.push({...chapter2ClosingPage,kind:'story',chapterId:ch.id,chapterNumber:ch.number,chapterName:ch.name,chapterShort:ch.short,spreadKey:chapter2ClosingPage.id});
   }
-  else result.push({id:`${ch.id}-bridge`,kind:'bridge',theme:'garden',chapterId:ch.id,chapterLabel:ch.pages[0].chapterLabel,chapterNumber:ch.number,chapterName:ch.name,title:'One clue leads to another',subtitle:ch.next,illustration:ch.emoji,bridge:ch.bridge});
+  else if(ch.id!=='chapter3') result.push({id:`${ch.id}-bridge`,kind:'bridge',theme:'garden',chapterId:ch.id,chapterLabel:ch.pages[0].chapterLabel,chapterNumber:ch.number,chapterName:ch.name,title:'One clue leads to another',subtitle:ch.next,illustration:ch.emoji,bridge:ch.bridge});
  });
- result.push(ending);
  return result;
 }
 export default function App(){
