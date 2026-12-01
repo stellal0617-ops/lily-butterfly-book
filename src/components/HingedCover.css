@@ -15,9 +15,15 @@
 .cover-opening .hinged-cover,.cover-closing .hinged-cover{pointer-events:none}
 .hinged-reader:not(.cover-open) :is(.reader-bottom,.spread-jump){visibility:hidden;pointer-events:none}
 .hinged-reader:not(.cover-open) .book-corner{visibility:hidden}
-.cover-opening .hinged-back{opacity:0;transition:opacity .18s 1.01s}
+.cover-opening .hinged-back{opacity:1;transition:none}
 .cover-open .hinged-back{opacity:0}
-.cover-closing .hinged-back{opacity:0;transition:none}
+.cover-closing .hinged-back{opacity:1;transition:none}
 @media(min-width:681px){.cover-closed .hinged-stage,.cover-closing .hinged-stage{margin-inline:auto}.cover-closed .hinged-assembly,.cover-closing .hinged-assembly{transform:translateX(-25%) scale(.83)}}
 @media(max-width:680px){.hinged-cover{left:8px;right:8px;top:8px;bottom:8px}.cover-closed .hinged-assembly,.cover-closing .hinged-assembly{transform:none}.cover-closed .book-object,.cover-closing .book-object{clip-path:none}.cover-opening .hinged-cover,.cover-open .hinged-cover{transform:rotateY(-105deg)}.cover-closed .hinged-front img{object-fit:contain}}
 @media(prefers-reduced-motion:reduce){.hinged-assembly,.hinged-cover,.hinged-back{transition:none!important}}
+
+/* Keep the left half of Spread 1 masked until the front cover has fully opened. */
+@media(min-width:681px){
+ .cover-opening .book-object{clip-path:inset(0 0 0 50% round 8px);transition:none}
+ .cover-open .book-object{clip-path:none;transition:none}
+}
