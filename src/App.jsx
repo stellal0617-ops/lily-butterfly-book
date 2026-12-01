@@ -27,9 +27,16 @@ export default function App(){
  const spreads=useMemo(makeSpreads,[]);
  const [completedGames,setCompletedGames]=useState([]);
  const onComplete=id=>setCompletedGames(prev=>prev.includes(id)?prev:[...prev,id]);
+ const [opened,setOpened]=useState(false),[opening,setOpening]=useState(false),[coverMissing,setCoverMissing]=useState(false);
+ const openBook=()=>{
+  if(opening||opened)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){setOpened(true);return;}
+  setOpening(true);
+ };
  return <div className="site">
+   <style>{".front-cover-stage{min-height:calc(100svh - 50px);display:grid;place-items:center;perspective:1500px;overflow:hidden;padding:12px 18px 22px}.front-cover-button{display:block;position:relative;width:min(82vw,calc((100svh - 86px)*.6667),490px);aspect-ratio:2/3;padding:0;border:0;border-radius:5px 13px 13px 5px;background:#cfeadf;box-shadow:7px 5px 0 #fff8e6,12px 8px 0 #bd9875,0 18px 38px #384e3d40;transform-origin:left center;transition:transform .25s ease;isolation:isolate;cursor:pointer}.front-cover-button:not(:disabled):hover{transform:translateY(-3px)}.front-cover-button img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}.front-cover-button:after{content:'';position:absolute;inset:0 auto 0 0;width:4%;background:linear-gradient(90deg,#304c4426,transparent);border-radius:5px 0 0 5px;pointer-events:none}.front-cover-fallback{display:flex;height:100%;flex-direction:column;align-items:center;justify-content:space-around;padding:7%;color:#245c53;background:linear-gradient(#d4f0fa,#d9efb7);border-radius:inherit}.front-cover-fallback strong{font-size:clamp(19px,4vw,38px);line-height:1.15}.front-cover-fallback .front-cover-cast{display:flex;width:100%;height:42%;align-items:end;justify-content:center}.front-cover-fallback .front-cover-cast img{width:48%;height:100%;object-fit:contain}.front-cover-opening{animation:open-front-cover .72s ease-in-out forwards;pointer-events:none}@keyframes open-front-cover{0%{transform:rotateY(0)}75%{opacity:1}100%{transform:rotateY(-105deg) translateX(-8%);opacity:0}}"}</style>
    <main className="reader-stage">
-     <Book spreads={spreads} completedGames={completedGames} onComplete={onComplete}/>
+     {!opened ? <div className="front-cover-stage"><button type="button" className={'front-cover-button'+(opening?' front-cover-opening':'')} aria-label="Open Lily and the Mystery of the Missing Butterflies" disabled={opening} onClick={openBook} onAnimationEnd={()=>{if(opening)setOpened(true)}}>{coverMissing?<div className="front-cover-fallback"><strong>{cover.title}</strong><div className="front-cover-cast"><img src="/game-assets/lily_game_transparent.png" alt="Lily"/><img src="/game-assets/pip_game_transparent.png" alt="Pip"/></div><span>An Interactive Storybook About AI</span></div>:<img src="/book-cover.webp" alt="Lily and the Mystery of the Missing Butterflies — An Interactive Storybook About AI" onError={()=>setCoverMissing(true)}/>}</button></div>:<Book spreads={spreads} completedGames={completedGames} onComplete={onComplete}/>}
    </main>
  </div>;
 }
