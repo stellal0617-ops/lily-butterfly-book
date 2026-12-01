@@ -1,4 +1,5 @@
 import React,{useCallback,useEffect,useRef,useState} from 'react';
+import './HingedCover.css';
 
 const TURN_MS=780;
 function isInteractive(el){return !!el?.closest?.('button,a,input,textarea,select,[role="button"],.mini-game,.interactive-scene,.narrate-control');}
@@ -57,6 +58,16 @@ function Spread({item,onComplete,onTurnNext,isMobile,activeSide,isActive}){
 export default function Book({spreads,onComplete}){
  const [index,setIndex]=useState(0),[side,setSide]=useState('left'),[isMobile,setIsMobile]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(max-width: 680px)').matches);
  const [turn,setTurn]=useState(null),[speaking,setSpeaking]=useState(false);
+ const [coverState,setCoverState]=useState('closed');
+ const coverRef=useRef('closed'),coverTimer=useRef(null),coverButton=useRef(null);
+ const changeCover=useCallback((open)=>{
+  if(coverRef.current!==(open?'closed':'open'))return;
+  const finish=()=>{coverRef.current=open?'open':'closed';setCoverState(coverRef.current);};
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
+  coverRef.current=open?'opening':'closing';setCoverState(coverRef.current);
+  clearTimeout(coverTimer.current);coverTimer.current=setTimeout(finish,1200);
+ },[]);
+ useEffect(()=>()=>clearTimeout(coverTimer.current),[]);
  const [jumpValue,setJumpValue]=useState('');
  const jumpInput=useRef(null);
  const busy=useRef(false),pointer=useRef(null),timer=useRef(null),indexRef=useRef(index),sideRef=useRef(side),mobileRef=useRef(isMobile);
@@ -68,17 +79,19 @@ export default function Book({spreads,onComplete}){
  const stopSpeech=useCallback(()=>{if('speechSynthesis' in window){window.speechSynthesis.cancel()}setSpeaking(false);},[]);
  useEffect(()=>()=>{clearTimeout(timer.current);if('speechSynthesis' in window)window.speechSynthesis.cancel();},[]);
  const go=useCallback((delta,skipMobileSide=false)=>{
+   if(coverRef.current!=='open'){if(delta>0&&coverRef.current==='closed')changeCover(true);return;}
    if(busy.current)return;
    const oldIndex=indexRef.current,oldSide=sideRef.current,mobile=mobileRef.current;
    let nextIndex=oldIndex,nextSide=oldSide;
    if(mobile){if(skipMobileSide&&delta>0){nextSide='left';nextIndex++;}else if(delta>0){if(oldSide==='left')nextSide='right';else {nextSide='left';nextIndex++;}}else{if(oldSide==='right')nextSide='left';else{nextSide='right';nextIndex--;}}}
    else nextIndex+=delta;
-   if(nextIndex<0||nextIndex>=spreads.length)return;
+   if(nextIndex<0){stopSpeech();changeCover(false);return;}
+   if(nextIndex>=spreads.length)return;
    stopSpeech();busy.current=true;
    const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
    setTurn({delta,from:oldIndex,to:nextIndex});
    timer.current=window.setTimeout(()=>{indexRef.current=nextIndex;sideRef.current=nextSide;setIndex(nextIndex);setSide(nextSide);setTurn(null);busy.current=false;},reduced?90:TURN_MS);
- },[spreads.length,stopSpeech]);
+ },[spreads.length,stopSpeech,changeCover]);
  const jumpToSpread=e=>{
   e.preventDefault();
   const target=Number(jumpValue);
@@ -109,15 +122,17 @@ export default function Book({spreads,onComplete}){
  const pointerDown=e=>{pointer.current=isInteractive(e.target)?null:{x:e.clientX,y:e.clientY,time:Date.now()}};
  const pointerUp=e=>{const p=pointer.current;pointer.current=null;if(!p||isInteractive(e.target))return;const dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.4&&Date.now()-p.time<1100)go(dx<0?1:-1)};
  const active=spreads[index]; const maxPosition=isMobile?spreads.length*2:spreads.length;const position=isMobile?index*2+(side==='right'?1:0):index;
- return <section className="storybook-reader" aria-label="Lily and Pip interactive storybook">
-  <div className="book-object"><div className="book-viewport" onPointerDown={pointerDown} onPointerUp={pointerUp}>
+ return <section className={`storybook-reader hinged-reader cover-${coverState}`} aria-label="Lily and Pip interactive storybook">
+  <div className="hinged-stage"><div className="hinged-assembly"><div className="book-object"><div className="book-viewport" inert={coverState!=='open'?'':undefined} onPointerDown={pointerDown} onPointerUp={pointerUp}>
    {spreads.map((item,i)=><div key={item.id} className={`spread-holder ${i===index?'visible-spread':''}`} data-position={i} aria-hidden={i!==index} style={{display:i===index?'block':'none'}}>
       <Spread item={item} onComplete={onComplete} onTurnNext={()=>go(1,true)} isMobile={isMobile} activeSide={side} isActive={i===index}/>
     </div>)}
    {turn&&<div className={`paper-turn ${turn.delta>0?'turn-next':'turn-previous'}`} aria-hidden="true"><div className="paper-turn-front"/><div className="paper-turn-back"/></div>}
-   <button type="button" className="book-corner book-corner-prev" aria-label="Turn to previous page" onClick={()=>go(-1)} disabled={position===0||!!turn}><span>↶</span></button>
+   <button type="button" className="book-corner book-corner-prev" aria-label="Turn to previous page" onClick={()=>go(-1)} disabled={coverState!=='open'||!!turn}><span>↶</span></button>
    <button type="button" className="book-corner book-corner-next" aria-label="Turn to next page" onClick={()=>go(1)} disabled={position>=maxPosition-1||!!turn}><span>↷</span></button>
    </div></div>
+   <button ref={coverButton} type="button" className="hinged-cover" aria-label="Open Lily and the Mystery of the Missing Butterflies" tabIndex={coverState==='closed'?0:-1} onClick={()=>changeCover(true)}><span className="hinged-front"><img src="/book-cover.webp" alt="Lily and the Mystery of the Missing Butterflies"/></span><span className="hinged-back" aria-hidden="true"/></button>
+  </div></div>
   <div className="reader-bottom"><span>{active.kind==='cover'?'THE STORY BEGINS':active.kind==='ending'?'THE END':active.chapterLabel}</span><span>{isMobile?'PAGE':'SPREAD'} {position+1} / {maxPosition}</span></div>
   <form className="spread-jump" onSubmit={jumpToSpread}>
    <label htmlFor="spread-jump-number">Jump to Spread</label>
