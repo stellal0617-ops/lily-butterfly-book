@@ -1,5 +1,6 @@
 import React,{useCallback,useEffect,useRef,useState} from 'react';
 import './HingedCover.css';
+import spreadOneImage from '../chapters/chapter1/6e1b0e52-d352-4e33-bfd2-279f5e3fcf36.png';
 
 const TURN_MS=780;
 function isInteractive(el){return !!el?.closest?.('button,a,input,textarea,select,[role="button"],.mini-game,.interactive-scene,.narrate-control');}
@@ -35,6 +36,12 @@ function OnePage({item,side,onComplete,isMobile,activeSide}){
 }
 function Spread({item,onComplete,onTurnNext,isMobile,activeSide,isActive}){
  const isGame=item.kind==='game'; const Content=item.Content;
+ if(item.id==='cover'){
+   return <div className="spread theme-cover" data-spread-id={item.id} style={{position:'absolute',inset:0,width:isMobile?'200%':'100%',height:'100%',transform:isMobile&&activeSide==='right'?'translateX(-50%)':'none',overflow:'hidden'}}>
+     <img src={spreadOneImage} alt="Lily and the Mystery of the Missing Butterflies — opening story illustration" draggable="false" style={{display:'block',width:'100%',height:'100%',objectFit:'fill',position:'absolute',inset:0}}/>
+     <div className="center-gutter" aria-hidden="true"/>
+   </div>;
+ }
  if(item.id==='ch3-intro'||item.id==='ch3-reflection'){
    const isIntro=item.id==='ch3-intro';
    const spreadClass=isIntro?'ch3-intro-spread':'ch3-ending-spread';
