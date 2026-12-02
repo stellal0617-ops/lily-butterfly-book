@@ -39,7 +39,7 @@
 @media(max-width:680px){.tp-cast{bottom:14%;height:49%}.tp-cast img{width:49%;max-width:49%}}
 
 /* Use the uploaded illustrated garden across the full two-page game spread. */
-.tp-game{background-image:url('/game-assets/train_pip_assets_flat_upload/garden_background_reference.jpg');background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+.tp-game{background-image:url('/game-assets/download.png');background-size:100% 100%;background-position:center;background-repeat:no-repeat}
 .tp-scene{background:transparent}
 .tp-scene .tp-bg{display:none}
 .tp-work{background:transparent}
@@ -47,7 +47,7 @@
 .tp-work .tp-board{background:rgba(255,247,220,.95)}
 .tp-learning,.tp-speech,.tp-title,.tp-feedback,.tp-work h3{backdrop-filter:blur(2px)}
 
-/* Keep the existing garden illustration; the alternate download.png is not in the repository. */
+/* Use the newly uploaded final Chapter 1 garden illustration. */
 
 /* Center the game instruction text inside its message panel. */
 .tp-feedback{display:flex;align-items:center;justify-content:center;text-align:center}
