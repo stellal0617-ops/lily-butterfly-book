@@ -1,12 +1,20 @@
-.spread[data-spread-id="ch1-intro"]::before {
+.spread[data-spread-id="ch1-intro"] {
+  --chapter-one-illustration: url("./butterfly-mystery-spread.webp");
+}
+
+.spread[data-spread-id="ch1-moth-mistake"] {
+  --chapter-one-illustration: url("./pip-mistakes-a-moth.webp");
+}
+
+.spread:is([data-spread-id="ch1-intro"], [data-spread-id="ch1-moth-mistake"])::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: url("./butterfly-mystery-spread.webp") center / 100% 100% no-repeat;
+  background: var(--chapter-one-illustration) center / 100% 100% no-repeat;
   pointer-events: none;
 }
 
-.spread[data-spread-id="ch1-intro"] .page-inner {
+.spread:is([data-spread-id="ch1-intro"], [data-spread-id="ch1-moth-mistake"]) .page-inner {
   opacity: 0;
 }
