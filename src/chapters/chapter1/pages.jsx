@@ -14,6 +14,17 @@ export const chapter1Pages=[
     <p>Lily looked at Pip’s training data. It had pictures of butterflies but no pictures of moths, so Pip made a mistake.</p>
   </>,
 },
-{id:'ch1-game',chapterLabel:'CHAPTER ONE · MACHINE LEARNING',theme:'mint',illustration:'🔎',title:'Train Pip! Help Pip Learn Moths',subtitle:'Pip already knows butterflies. Test its predictions, add moth pictures, and try again.',Content:({onComplete,onNextPage})=><Game onComplete={onComplete} onNextPage={onNextPage}/>},
+{id:'ch1-game',chapterLabel:'CHAPTER ONE · MACHINE LEARNING',theme:'mint',illustration:'🔎',title:'Train Pip! Help Pip Learn Moths',subtitle:'Pip already knows butterflies. Test its predictions, add moth pictures, and try again.',Content:({onComplete,onTurnNext})=><Game onComplete={onComplete} onNextPage={onTurnNext}/>},
+{
+  id: 'ch1-pip-learned',
+  chapterLabel: 'CHAPTER ONE · MACHINE LEARNING',
+  theme: 'garden',
+  title: 'Pip Learned from Examples',
+  Content: () => <>
+    <p>“Pip got it! Now he can recognize butterflies correctly! Great job, Pip!”</p>
+    <p>Pip has learned from the examples you gave! He can now tell butterflies from other insects!</p>
+    <p>Next, let’s explore what makes a healthy butterfly garden!</p>
+  </>,
+},
 {id:'ch1-concept',chapterLabel:'CHAPTER ONE · MACHINE LEARNING',theme:'peach',illustration:'🤖',title:'How does Pip learn?',subtitle:'Learning from examples',Content:()=> <><p>Pip studies pictures of gardens. Some show healthy flowers and happy butterflies. Others show gardens that need help.</p><p>“I look for patterns in examples,” Pip said. “But I can still make mistakes.”</p><p className="concept-pill">BIG IDEA · Machine learning uses examples to discover patterns.</p></>}
 ];

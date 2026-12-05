@@ -6,7 +6,11 @@
   --chapter-one-illustration: url("./pip-mistakes-a-moth.webp");
 }
 
-.spread:is([data-spread-id="ch1-intro"], [data-spread-id="ch1-moth-mistake"])::before {
+.spread[data-spread-id="ch1-pip-learned"] {
+  --chapter-one-illustration: url("./pip-learns-from-examples.webp");
+}
+
+.spread:is([data-spread-id="ch1-intro"], [data-spread-id="ch1-moth-mistake"], [data-spread-id="ch1-pip-learned"])::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -15,6 +19,6 @@
   pointer-events: none;
 }
 
-.spread:is([data-spread-id="ch1-intro"], [data-spread-id="ch1-moth-mistake"]) .page-inner {
+.spread:is([data-spread-id="ch1-intro"], [data-spread-id="ch1-moth-mistake"], [data-spread-id="ch1-pip-learned"]) .page-inner {
   opacity: 0;
 }
