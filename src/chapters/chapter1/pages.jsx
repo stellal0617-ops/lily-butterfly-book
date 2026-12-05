@@ -26,5 +26,4 @@ export const chapter1Pages=[
     <p>Next, let’s explore what makes a healthy butterfly garden!</p>
   </>,
 },
-{id:'ch1-concept',chapterLabel:'CHAPTER ONE · MACHINE LEARNING',theme:'peach',illustration:'🤖',title:'How does Pip learn?',subtitle:'Learning from examples',Content:()=> <><p>Pip studies pictures of gardens. Some show healthy flowers and happy butterflies. Others show gardens that need help.</p><p>“I look for patterns in examples,” Pip said. “But I can still make mistakes.”</p><p className="concept-pill">BIG IDEA · Machine learning uses examples to discover patterns.</p></>}
 ];
