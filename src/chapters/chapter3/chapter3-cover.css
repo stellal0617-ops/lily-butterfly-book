@@ -1,0 +1,16 @@
+.spread[data-spread-id="ch3-cover"] {
+  background: #b5e9df url('./chapter3-cover.webp') center / 100% 100% no-repeat;
+}
+
+.spread[data-spread-id="ch3-cover"] .book-page {
+  background: transparent;
+  box-shadow: none;
+}
+
+.spread[data-spread-id="ch3-cover"] .page-inner {
+  opacity: 0;
+}
+
+.spread[data-spread-id="ch3-cover"] .center-gutter {
+  display: none;
+}

@@ -2,8 +2,17 @@ import React from 'react';
 import Game from './Game.jsx';
 import Chapter3Intro from './Chapter3Intro.jsx';
 import Chapter3Ending from './Chapter3Ending.jsx';
+import './chapter3-cover.css';
 
 export const chapter3Pages=[
+  {
+    id:'ch3-cover',
+    chapterLabel:'CHAPTER THREE · HUMAN VALUES & FAIRNESS',
+    theme:'garden',
+    title:'AI Bias and Fairness',
+    subtitle:'Help Pip See the Whole Garden!',
+    Content:()=>null
+  },
   {
     id:'ch3-intro',
     chapterLabel:'CHAPTER THREE · HUMAN VALUES & FAIRNESS',
